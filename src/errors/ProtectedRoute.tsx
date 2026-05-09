@@ -22,7 +22,7 @@ function UnauthorizedPage({
   loginUrl = '/login',
   onLoginClick,
   showHomeButton,
-  homeUrl = '/',
+  homeUrl = '/HomeProdects',
   onHomeClick,
 }: UnauthorizedPageProps) {
 
@@ -45,7 +45,7 @@ function UnauthorizedPage({
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-red-50 to-orange-100 dark:from-gray-900 dark:to-gray-800 p-4">
+    <div className="min-h-screen flex items-center justify-center  p-4">
       <div className="max-w-md w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-gray-200 dark:border-gray-700">
         {/* أيقونات متحركة */}
         <div className="flex justify-center mb-6 space-x-4">

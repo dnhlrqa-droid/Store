@@ -1,11 +1,5 @@
 import { Outlet } from "react-router-dom";
-import Header from "../header/Header";
-import FootrePage from "../footer/Footer";
-
-
-
-
-
+import Header from "../components/Header";
 
 
 
@@ -14,7 +8,7 @@ export default function Layout() {
         <>
           <Header />
           <Outlet />
-          <FootrePage />
+          {/* <FootrePage /> */}
         </>
     )
 }

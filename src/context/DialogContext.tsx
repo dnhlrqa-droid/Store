@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import type { DialogProps } from "../feed-back/Dialog";
+import type { DialogProps } from "../components/Dialog";
 
 const GlobalDialogContext = createContext<{
     dataDialog: DialogProps | null; 

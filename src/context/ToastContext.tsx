@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useState } from "react";
-import type {ToastProps} from "../toasts/Toast"
+import type {ToastProps} from "../utils/Toast"
 const ToastContext = createContext<{
     dataToast: ToastProps | null;
     openToast: (dataToast: ToastProps) => void;

@@ -1,48 +1,46 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "../Store";
-
-type Rating = {
-    count: number;
-    rate: number;
-}
-
-export type Product = {
-    id: number;
-    title: string;
-    price: number;
-    rating: Rating;
-    category?: string;
-    description?: string;
-    image?: string ;
-};
-
-interface ProductState {
-    data: Product[];
-    status: "idle" | "loading" | "succeeded" | "failed";
-    error: string | null;
-    lastFetched: number | null;
-}
-
-const inirialState: ProductState = {
-    data: [],
-    status: "idle",
-    error: null,
-    lastFetched: null,
-};
+import type { PaginatePage, ApiResponse, Product } from "../../types/Types";
+import  { inirialState } from "../../types/Types";
 
 
-export const fetchProducts = createAsyncThunk<Product[], void, {state: RootState; rejectValue: string}>(
+
+let abortController: AbortController | null = null;
+
+export const fetchProducts = createAsyncThunk<
+    { products: Product[]; page: number },
+    PaginatePage,
+    { state: RootState; rejectValue: string }
+>(
     "products/fetch",
-    async (_, {rejectWithValue }) => {
+    async ({ page }, { rejectWithValue }) => {
         try {
-            const response = await fetch("https://fakestoreapi.com/products");
-            if (!response.ok) {
-              return rejectWithValue("Failed to fetch products");
+            // إلغاء الطلب السابق إذا كان موجوداً
+            if (abortController) {
+                abortController.abort();
             }
-            const data: Product[] = await response.json();
-            return data;
-        }catch (error){
-           return rejectWithValue("Failed to fetch products" + error );
+            
+            abortController = new AbortController();
+            const limit = 10;
+            const skip = (page - 1) * limit;
+            
+            const response = await fetch(
+                `https://dummyjson.com/products?limit=${limit}&skip=${skip}`,
+                { signal: abortController.signal }
+            );
+            
+            if (!response.ok) {
+                return rejectWithValue("Failed to fetch products");
+            }
+            
+            const data: ApiResponse = await response.json();
+            return { products: data.products, page };
+        } catch (error) {
+            // تجاهل أخطاء الإلغاء
+            if (error instanceof Error && error.name === "AbortError") {
+                return rejectWithValue("Request cancelled");
+            }
+            return rejectWithValue("Failed to fetch products: " + error);
         }
     }
 );
@@ -50,18 +48,44 @@ export const fetchProducts = createAsyncThunk<Product[], void, {state: RootState
 const projectSlice = createSlice({
         name: "products",
         initialState: inirialState,
-        reducers: {},
+        reducers: {
+            resetProducts: (state) => {
+                state.data = [];
+                state.currentPage = 1;
+                state.hasMore = true;
+                state.status = "idle";
+            },
+        },
         extraReducers: (builder) => {
             builder.addCase(fetchProducts.pending, (state) => {
                 state.status = "loading";
                 state.error = null;
             });
             builder.addCase(fetchProducts.fulfilled, (state, action) => {
+                const { products, page } = action.payload;
+                
                 state.status = "succeeded";
-                state.data = action.payload;
+                
+                // إذا كانت الصفحة الأولى، استبدل البيانات
+                if (page === 1) {
+                    state.data = products;
+                } else {
+                    // وإلا أضف البيانات الجديدة
+                    state.data = [...state.data, ...products];
+                }
+                
+                state.currentPage = page;
                 state.lastFetched = Date.now();
+                
+                // تحقق إذا كانت هناك بيانات أكثر
+                state.hasMore = products.length === 10;
             });
             builder.addCase(fetchProducts.rejected, (state, action) => {
+                // لا تحدث الحالة عند الإلغاء
+                if (action.payload === "Request cancelled") {
+                    return;
+                }
+                
                 state.status = "failed";
                 if (action.payload) {
                     state.error = action.payload;
@@ -72,4 +96,5 @@ const projectSlice = createSlice({
         }
 });
 
+export const { resetProducts } = projectSlice.actions;
 export default projectSlice.reducer;

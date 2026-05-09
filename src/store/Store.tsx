@@ -3,7 +3,7 @@ import projectSlice from "./reducer/Reducer"
 import favoriteReducer from "./reducer/FavoritesSlice"
 import  orderReducer  from './reducer/OrderReducer';
 import ordersHistory from "./reducer/OrdersHistoryReducer"
-import authSlice from "./reducer/UserReducer"
+import authSlice from "./reducer/authReducer"
 
 export const store = configureStore({
   reducer: {

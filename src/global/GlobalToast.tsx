@@ -1,5 +1,5 @@
 import { useToast } from "../context/ToastContext";
-import Toast from "../toasts/Toast";
+import Toast from "../utils/Toast";
 
 
 

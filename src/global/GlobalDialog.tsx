@@ -1,4 +1,4 @@
-import Dialog from "../feed-back/Dialog"
+import Dialog from "../components/Dialog"
 import { useDialog } from "../context/DialogContext"
 
 
