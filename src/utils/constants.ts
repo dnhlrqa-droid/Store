@@ -57,3 +57,10 @@ export const COLORS = {
   light: '#f9fafb',
   yellow: "bg-yellow-600"
 };
+
+
+export const LINK_HEADER = [
+  {id: 1, name: "الرئيسية", path: "/", lable: "home"},
+  {id: 2, name: "من محن؟", path: "/about", lable: "about"},
+  {id: 3, name: "إتصل بنا", path: "/contact", lable: "contact"},
+];

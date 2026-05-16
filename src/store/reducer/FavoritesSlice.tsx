@@ -1,10 +1,8 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { getStorageData, saveStorageData } from "../../data/Storafe";
+import type { FavoriteItimsUser, FavoriteState } from "../../types/Types";
 
 
-interface FavoriteState {
-    favorites: number[]; 
-}
 
 const initialState: FavoriteState = {
     favorites: getStorageData("favorites") || [],
@@ -14,15 +12,13 @@ const favoriteReducer = createSlice({
     name: "favorites",
     initialState,
     reducers:{ 
-         addFavorite: (state, action:  PayloadAction<number>) => {
+         addFavorite: (state, action: PayloadAction<FavoriteItimsUser>) => {
              state.favorites.push(action.payload);
-             const unique = [...new Set(state.favorites)];
-             state.favorites = unique;
-             saveStorageData("favorites", unique);
+             saveStorageData("favorites", state.favorites);
          },
         removeFavorite: (state, action: PayloadAction<number>) => {
             const deleteId = action.payload;
-            const deletProjuctFavorite = state.favorites.filter((id) => id !== deleteId);
+            const deletProjuctFavorite = state.favorites.filter((item) => item.itemId !== deleteId);
             state.favorites = deletProjuctFavorite;
             saveStorageData("favorites", deletProjuctFavorite);
         },

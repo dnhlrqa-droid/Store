@@ -18,25 +18,23 @@ import { useToast } from '../context/ToastContext';
 import { addOrder } from '../store/reducer/OrderReducer';
 
 // Types
-import type { DataItems } from '../types/Types';
+import type { DataItems, FavoriteItimsUser } from '../types/Types';
 
-import { MESSAGES } from '../utils/constants';
+import { COLORS, MESSAGES } from '../utils/constants';
 
 
 
 export default function InfoProjuct() {
     const [qty, setQty] = useState<number>(1);
-    const [showIcon, setShowIcon] = useState<boolean>(false);
     const [loadingButton, setLoadingButton] = useState<boolean>(false);
     const { data, status, error } = useAppSelector((state: RootState) => state.products);
     const myFavorite = useAppSelector((state: RootState) => state.favorites.favorites);
-    const token = useAppSelector((state: RootState) => state.authSlice.token);
+    const {token, user} = useAppSelector((state: RootState) => state.authSlice);
     const {id} = useParams();
     const dispatch = useAppDispatch();
     const {openToast, closeToast} = useToast();
     const navigate = useNavigate();
     
-   
 
     useEffect(() => {
         if (!data.length) {
@@ -63,18 +61,24 @@ export default function InfoProjuct() {
         }
     };
 
+
     function handleAddToCart(id: number) {
-         dispatch(addFavorite(id));
+         const newFavorite: FavoriteItimsUser = {
+            id: Date.now(),
+            userId: user?.id,
+            itemId: id
+         };
+         dispatch(addFavorite(newFavorite));
          if(!token){
             openToast({
             message: MESSAGES.ERROR_MESSAGE_LOGIN,
-            type: "error",
+            type: COLORS.error,
             icon: <FontAwesomeIcon icon={faCircleExclamation} />
          });
          }else if(token){
              openToast({
                 message: MESSAGES.SUCCESS_ADD_PRODUCT_FAVORETE,
-                type: "success",
+                type: COLORS.success,
                 icon: <FontAwesomeIcon icon={faHeart} />
              });
          }
@@ -100,7 +104,7 @@ export default function InfoProjuct() {
         return () => clearTimeout(timer);
     };
 
-    const isFavorite = myFavorite.find((item) => item === Number(id));
+    const isFavorite = myFavorite.find((item) => item.itemId === Number(id));
 
     return (
         <div className="max-w-5xl mx-auto p-6">
@@ -198,17 +202,15 @@ export default function InfoProjuct() {
             </div>
             <div className='flex items-center justify-center mt-5'>
                 <button
-                 onMouseMove={() => setShowIcon(true)}
-                 onMouseLeave={() => setShowIcon(false)}
-                 onClick={() => navigate(-1)}
-                    className={`bg-white py-1.5  relative rounded-md text-black text-xl font-semibold cursor-pointer border
-                     border-gray-600 active:scale-90 transition-all duration-300  hover:bg-indigo-600 hover:text-gray-50
-                      flex items-center justify-center overflow-hidden ${!showIcon ? "w-23" : "w-30"}
+                 onClick={() => navigate("/HomeProdects")}
+                    className={`hover:bg-white py-1.5  relative rounded-md text-xl font-semibold cursor-pointer border
+                     border-gray-600 active:scale-90 transition-all duration-300 bg-indigo-600
+                      flex items-center justify-center overflow-hidden w-30 text-gray-200 hover:text-gray-800
                      `}
                     type="button"
                     >
-                        <FontAwesomeIcon className={`pt-1 transition-all duration-300 transform ${showIcon ? "opacity-100 -translate-x-1" 
-                        : "opacity-0 absolute  text-white translate-x-5"}`} 
+                        <FontAwesomeIcon className={`pt-1 transition-all duration-300 transform opacity-100 -translate-x-1 
+                         `} 
                         icon={faArrowLeft} />
                     <p className="translate-x-2 mb-1">رجوع</p>
                </button>

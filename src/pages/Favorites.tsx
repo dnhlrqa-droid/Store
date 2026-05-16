@@ -16,7 +16,7 @@ import { useToast } from '../context/ToastContext';
 
 
 // Types //
-import type { DataItems } from '../types/Types';
+import type { DataItems, FavoriteItimsUser } from '../types/Types';
 // React Router Dom
 import { Link, useNavigate } from 'react-router-dom';
 // Hooks
@@ -24,7 +24,7 @@ import { useEffect, useState } from 'react';
 import UnauthorizedPage from '../errors/ProtectedRoute';
 
 // COMPONENTS
-import { LABLES_BUTTONS, MESSAGES } from '../utils/constants';
+import { COLORS, LABLES_BUTTONS, MESSAGES } from '../utils/constants';
 
 
 
@@ -34,14 +34,11 @@ function Favorites() {
   const { data } = useAppSelector((state: RootState) => state.products);
   const projuctFevorites = useAppSelector((state: RootState) => state.favorites.favorites);
   const orders = useAppSelector((state: RootState) => state.orders.items);
-  const token = useAppSelector((state: RootState) => state.authSlice.token);
+  const {token, user} = useAppSelector((state: RootState) => state.authSlice);
 
   const dispatch = useAppDispatch();
-
-  const products = data.filter((product) => projuctFevorites.includes(product.id));
   
   const [fixing, setFixing] = useState<boolean>(false);
-  
   const [selectedCards, setSelectedCards] = useState<Set<number>>(new Set());
   const [selectedProjuct, setSelectedProjuct] = useState<DataItems[]>([]);
   
@@ -51,6 +48,9 @@ function Favorites() {
     if(!selectedProjuct) return;
     dispatch(addSelectPruojuct(selectedProjuct));
   },[dispatch, selectedProjuct]);
+  if(!user) return;
+  const Favorite = projuctFevorites.filter((item: FavoriteItimsUser) => item.userId === user.id).map(i => i.itemId);
+  const products = data.filter((product) => Favorite.includes(product.id));
 
   if(!token){
       return (<UnauthorizedPage 
@@ -84,7 +84,7 @@ function Favorites() {
        dispatch(removeFavorite(id));
        openToast({
         message:MESSAGES.SUCCESS_DELETE_PRODUCT_FAVORETE,
-        type: "success",
+        type: COLORS.success,
         icon: <FontAwesomeIcon icon={faCircleCheck} />
        });
        const timeOut = setTimeout(() => {
@@ -156,6 +156,7 @@ function Favorites() {
                ${orders.length <= 0 ? ' opacity-0 scale-0' : 'opacity-100 scale-100'}
               `}>{orders.length <= 0 ? null : orders.length}</p>
           </div>
+          
          <div className=' sm:absolute top-5 right-10'>
           {!fixing ? 
               <button onClick={() => initialzeProjucts()}
@@ -185,7 +186,7 @@ function Favorites() {
             </div>
           </div>
           
-          <div className="mt-4 flex items-center space-x-3 ">
+          <div className="mt-4 flex items-center justify-center md:justify-normal space-x-3 ">
             <div>
                 <button onClick={() => BuyProjuctsFixing()}  
                  className={`sm:mt-0 flex items-center gap-2 bg-emerald-600 px-5 py-1.5 rounded-md shadow-sm text-gray-50 

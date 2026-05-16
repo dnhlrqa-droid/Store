@@ -48,6 +48,19 @@ export type LoginPayload = {
   password: string;
 };
 
+export type FavoriteItimsUser = {
+  id: number,
+  userId?: number,
+  itemId: number,
+};
+
+export type FavoriteState = {
+  favorites: FavoriteItimsUser[]
+}
+
+// type ShoppingItimsUser = {
+//   shopping: DataOrder[]
+// };
 
 export type DataUser = {
   id: number,
@@ -58,7 +71,7 @@ export type DataUser = {
   gender: string,
   image: string,
   accessToken: string,
-  refreshToken: string
+  refreshToken: string,
 };
 
 export type User ={

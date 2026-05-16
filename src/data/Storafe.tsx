@@ -19,7 +19,7 @@ export const getStorageData = (key: string) => {
     }
 };
 
-export const saveStorageToken = <T,>(key: string, data: T) => {
+export const saveStorageUser = <T,>(key: string, data: T) => {
     try {
         const jsonData = JSON.stringify(data);
         localStorage.setItem(key, jsonData);
@@ -28,7 +28,7 @@ export const saveStorageToken = <T,>(key: string, data: T) => {
     }   
 };
 
-export const getStorageToken = (key: string) => {
+export const getStorageUser = (key: string) => {
     try {
         const jsonData = localStorage.getItem(key);
         if (!jsonData || jsonData === "undefined" || jsonData === "null") {
