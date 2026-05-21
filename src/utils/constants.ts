@@ -1,5 +1,6 @@
+import type { ToastColors } from "../types/Types";
 
-export const LABLES_BUTTONS = {
+export const LABELS_BUTTONS = {
   CONFIRM_BUTTON_LOGIN: "تأكيد",
   CLOSE_BUTTON: "الغاء",
   CONFIRM_BUTTON_OTHER: "إزالة",
@@ -47,14 +48,9 @@ export const MESSAGES = {
 //   cancelled: 'ملغاة',
 // };
 
-export const COLORS = {
-  primary: '#0ea5e9',
-  success: '#10b981',
-  error: '#ef4444',
-  warning: '#f59e0b',
-  info: '#3b82f6',
-  dark: '#1f2937',
-  light: '#f9fafb',
+export const COLORS: ToastColors = {
+  error: "bg-red-700",
+  success: "bg-green-800",
   yellow: "bg-yellow-600"
 };
 

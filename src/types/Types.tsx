@@ -79,7 +79,7 @@ export type User ={
 }
 
 // types component tost //
-export type ToastType = "success" | "error" | "info";
+export type ToastType = "success" | "error" | "yellow";
 
 export type ToastProps = {
     message?: string;
@@ -87,16 +87,10 @@ export type ToastProps = {
     icon?: ReactNode;
 };
 
-type ToastColors = {
-    error: string | null;
-    success: string | null;
-    info: string | null;
-};
-
-export const colorsToast: ToastColors = {
-   error: "bg-red-700",
-   success: "bg-green-800",
-   info: "bg-blue-700",
+export type ToastColors = {
+    error: string;
+    success: string;
+    yellow: string;
 };
 
 

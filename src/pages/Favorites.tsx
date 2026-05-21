@@ -24,7 +24,7 @@ import { useEffect, useState } from 'react';
 import UnauthorizedPage from '../errors/ProtectedRoute';
 
 // COMPONENTS
-import { COLORS, LABLES_BUTTONS, MESSAGES } from '../utils/constants';
+import { LABELS_BUTTONS, MESSAGES } from '../utils/constants';
 
 
 
@@ -77,14 +77,14 @@ function Favorites() {
     openDialog({
       title: MESSAGES.CONFIRM_MESSAGES_TITLE_FAVORETE,
       message: MESSAGES.CONFIRM_MESSAGES_FAVORETE,
-      confirmText: LABLES_BUTTONS.CONFIRM_BUTTON_OTHER,
-      closeText: LABLES_BUTTONS.CLOSE_BUTTON,
+      confirmText: LABELS_BUTTONS.CONFIRM_BUTTON_OTHER,
+      closeText: LABELS_BUTTONS.CLOSE_BUTTON,
       icon: <FontAwesomeIcon icon={faTrashAlt} />,
       onConfirm: () => {
        dispatch(removeFavorite(id));
        openToast({
         message:MESSAGES.SUCCESS_DELETE_PRODUCT_FAVORETE,
-        type: COLORS.success,
+        type: "success",
         icon: <FontAwesomeIcon icon={faCircleCheck} />
        });
        const timeOut = setTimeout(() => {

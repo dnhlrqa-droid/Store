@@ -20,7 +20,7 @@ import { addOrder } from '../store/reducer/OrderReducer';
 // Types
 import type { DataItems, FavoriteItimsUser } from '../types/Types';
 
-import { COLORS, MESSAGES } from '../utils/constants';
+import { MESSAGES } from '../utils/constants';
 
 
 
@@ -72,13 +72,13 @@ export default function InfoProjuct() {
          if(!token){
             openToast({
             message: MESSAGES.ERROR_MESSAGE_LOGIN,
-            type: COLORS.error,
+            type: "error",
             icon: <FontAwesomeIcon icon={faCircleExclamation} />
          });
          }else if(token){
              openToast({
                 message: MESSAGES.SUCCESS_ADD_PRODUCT_FAVORETE,
-                type: COLORS.success,
+                type: "success",
                 icon: <FontAwesomeIcon icon={faHeart} />
              });
          }
@@ -105,6 +105,7 @@ export default function InfoProjuct() {
     };
 
     const isFavorite = myFavorite.find((item) => item.itemId === Number(id));
+
 
     return (
         <div className="max-w-5xl mx-auto p-6">
@@ -148,7 +149,7 @@ export default function InfoProjuct() {
                             <button
                                 onClick={decrease}
                                 className="px-3 py-2 bg-white active:bg-gray-50 hover:bg-gray-50 disabled:opacity-50 cursor-pointer"
-                                aria-label="Decrease quantity"
+                                aria-label="Decrease quantiy"
                             >
                                 <FontAwesomeIcon icon={faMinus} />
                             </button>

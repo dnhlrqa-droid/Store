@@ -13,7 +13,7 @@ import GlobalToast from './global/GlobalToast'
 import PaymentPage from './pages/PaymentPage'
 import OrdersPage from './pages/Shopping'
 import Login from './pages/Login'
-import Signup from './pages/Signup'
+//import Signup from './pages/Signup'
 import UnauthorizedPage from './errors/ProtectedRoute'
 import SearchProvider from './context/SearchContext'
 import Home from './home/Home'
@@ -44,7 +44,7 @@ function App() {
                       <Route path="contact" element={<ContactPage />} />
                       <Route path="PaymentPage" element={<PaymentPage />} />
                       <Route path="Login" element={<Login />} />
-                      <Route path="Signup" element={<Signup />} />
+                      {/* <Route path="Signup" element={<Signup />} /> */}
                       <Route path="*" element={<UnauthorizedPage
                       title='حدث خطا ' 
                       message="عذراً هذه الصفحة غير متاحة" 

@@ -5,7 +5,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faSearch,
   faTrashAlt,
-  faCircleCheck
+  faCircleCheck,
+  faUser
 } from '@fortawesome/free-solid-svg-icons';
 import { useAppDispatch, useAppSelector } from '../store/hooks/Hooks';
 import type { RootState } from '../store/Store';
@@ -16,7 +17,7 @@ import UserMenu from './UserMenu';
 import { useSearch } from '../context/SearchContext';
 import { authUser } from '../store/reducer/authReducer';
 //
-import { COLORS, LABLES_BUTTONS, MESSAGES } from '../utils/constants';
+import { LABELS_BUTTONS, MESSAGES } from '../utils/constants';
 
 
 function Header() {
@@ -38,14 +39,14 @@ function Header() {
    openDialog({
       title: MESSAGES.CONFIRM_LOGOUT,
       message: MESSAGES.CONFIRM_MESSAGE_LOGOUT,
-      confirmText: LABLES_BUTTONS.CONFIRM_BUTTON_LOGIN,
-      closeText: LABLES_BUTTONS.CLOSE_BUTTON,
+      confirmText: LABELS_BUTTONS.CONFIRM_BUTTON_LOGIN,
+      closeText: LABELS_BUTTONS.CLOSE_BUTTON,
       icon: <FontAwesomeIcon icon={faTrashAlt} className='text-red-800' />,
       onConfirm: () => {
        dispatch(logout());
        openToast({
         message:MESSAGES.SUCCESS_LOGOUT,
-        type: COLORS.success,
+        type: "success",
         icon: <FontAwesomeIcon icon={faCircleCheck} />
        });
        const timeOut = setTimeout(() => {
@@ -103,7 +104,8 @@ function Header() {
         {/* مجموعة الأيقونات (User, Wishlist, Cart) */}
         <div className="flex items-center gap-5">
           { loading === "loading" && (
-            <div className='border border-gray-500 rounded-full overflow-hidden w-10 h-10 bg-gray-300 animate-pulse' >
+            <div className='border border-gray-500 rounded-full overflow-hidden w-10 h-10 bg-gray-300 animate-pulse flex items-center justify-center' >
+              <FontAwesomeIcon className='text-xl text-gray-700' icon={faUser} />
             </div>
           )}
               {token && user && (

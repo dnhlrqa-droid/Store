@@ -17,7 +17,7 @@ import { useToast } from '../context/ToastContext';
 import UnauthorizedPage from '../errors/ProtectedRoute';
 
 //
-import { MESSAGES, LABLES_BUTTONS } from '../utils/constants';
+import { MESSAGES, LABELS_BUTTONS } from '../utils/constants';
 
 
 function OrdersPage() {
@@ -82,8 +82,8 @@ function OrdersPage() {
     openDialog({
       title: MESSAGES.CONFIRM_MESSAGES_SHOPPING,
       message: MESSAGES.CONFIRM_DELETE_PRODUCT_SHOPPING,
-      confirmText: LABLES_BUTTONS.CONFIRM_BUTTON_OTHER,
-      closeText: LABLES_BUTTONS.CLOSE_BUTTON,
+      confirmText: LABELS_BUTTONS.CONFIRM_BUTTON_OTHER,
+      closeText: LABELS_BUTTONS.CLOSE_BUTTON,
       icon: <FontAwesomeIcon icon={faTrashAlt} className='text-red-800' />,
       onConfirm: () => {
        dispatch(reamoveOrderHistory(id));

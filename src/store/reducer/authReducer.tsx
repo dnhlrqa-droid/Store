@@ -10,7 +10,8 @@ const initialState = {
 };
 
 
-export const authUser = createAsyncThunk<DataUser, { rejectValue: string }>("auth/User",
+
+export const authUser = createAsyncThunk<DataUser, void,{ rejectValue: string }>("auth/User",
  async (_, { rejectWithValue }) => {
   try{
       const response = await fetch("https://dummyjson.com/auth/me",{
