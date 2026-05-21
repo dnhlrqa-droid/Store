@@ -74,7 +74,7 @@ function Header() {
             </button>
             <div className="w-full overflow-hidden ">
               <Link to="/">
-                    <img className='w-13 h-13 md:w-15 md:h-15' src="/img/logo-1.png" alt="شعار المتجر" />
+                    <img className='w-13 h-13 md:w-15 md:h-15' src="/img/logo-1.png" alt="شعار المتجر" loading='lazy'/>
               </Link>
             </div>
         </div>
