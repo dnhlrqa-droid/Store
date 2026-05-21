@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom'; 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -27,7 +27,6 @@ function Header() {
   const {openDialog} = useDialog();
   const {openToast, closeToast} = useToast();
   const {setSearchInput, searchInput} = useSearch();
-  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     if(!user && token){
@@ -137,8 +136,8 @@ function Header() {
             name='search'
             type="text"
             placeholder="ابحث عن منتجات..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            value={searchInput.trim().toLowerCase()}
+            onChange={(e) => setSearchInput(e.target.value)}
             className="w-full border border-gray-200 rounded-full py-2.5 px-5 pr-12 focus:outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-200 transition-shadow"
           />
           <button
