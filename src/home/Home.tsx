@@ -25,7 +25,7 @@ export default function Home() {
         <header className="flex items-center justify-between px-5 rounded-lg text-white
         bg-linear-to-b from-slate-700  to-gray-700 
         "> 
-          <img className='w-15 h-15 ' src="/img/logo-1.png" alt="شعار المتجر" />
+          <img className='w-15 h-15 ' src="/img/logo-1.png" alt="شعار المتجر" loading='lazy' />
 
           <div className="flex items-center justify-center lg:w-[60%] w-full">
           
@@ -109,6 +109,7 @@ export default function Home() {
                 src="/img/logo.png"
                 alt="صورة المتجر"
                 className="w-full h-auto object-cover bg-slate-400"
+                loading='lazy'
               />
             </div>
           </div>
